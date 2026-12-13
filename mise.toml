@@ -7,11 +7,13 @@ dir = "{{ cwd }}"
 run = "python"
 
 [tasks.flake8]
-description = "Run flake8 (default: whole repo)"
+description = "Run flake8 (default: current directory)"
+dir = "{{ cwd }}"
 run = "uv run flake8"
 
 [tasks.mypy]
-description = "Run mypy (default: whole repo)"
+description = "Run mypy (default: current directory)"
+dir = "{{ cwd }}"
 usage = 'arg "[path]..." default="."'
 run = 'uv run mypy {{usage.path | join(sep=" ")}}'
 
