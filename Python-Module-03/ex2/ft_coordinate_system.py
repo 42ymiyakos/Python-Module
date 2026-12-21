@@ -16,7 +16,10 @@ def get_player_pos() -> tuple[float, float, float]:
         coords: list[float] = []
         try:
             for raw in (x, y, z):
-                coords.append(float(raw))
+                value = float(raw)
+                if value != value or value in (float("inf"), float("-inf")):
+                    raise ValueError("not a finite number")
+                coords.append(value)
         except ValueError as e:
             print(f"Error on parameter '{raw}': {e}")
             continue

@@ -20,10 +20,16 @@ def parse_inventory(args: list[str]) -> dict[str, int]:
             continue
 
         try:
-            inventory[item_name] = int(quantity)
+            value = int(quantity)
         except ValueError as e:
             print(f"Quantity error for '{item_name}': {e}")
             continue
+
+        if value < 0:
+            print(f"Quantity error for '{item_name}': negative quantity")
+            continue
+
+        inventory[item_name] = value
 
     return inventory
 

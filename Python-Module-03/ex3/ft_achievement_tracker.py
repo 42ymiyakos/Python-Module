@@ -14,12 +14,40 @@ ACHIEVEMENT = [
     'Collector Supreme',
     'Untouchable',
     'Sharp Mind',
-    'Boss Slayer'
+    'Boss Slayer',
+    'Hidden Path Finder',
+    'Dragon Tamer',
+    'Night Owl',
+    'Perfectionist',
+    'Lucky Strike',
+    'Combo King',
+    'Pacifist',
+    'Marathon Runner',
+    'Gold Hoarder',
+    'Monster Hunter',
+    'Puzzle Solver',
+    'Shadow Walker',
+    'Legend Reborn',
+    'Iron Will',
+    'Sky Diver',
+    'Deep Diver',
+    'Beast Master',
+    'Potion Brewer',
+    'Lore Keeper',
+    'Map Maker',
+    'Silent Blade',
+    'Fire Starter',
+    'Frost Bite',
+    'Storm Caller',
+    'Team Player',
+    'Lone Wolf',
+    'Completionist'
 ]
 
 
 def gen_player_achievements() -> set[str]:
-    count = random.randint(1, len(ACHIEVEMENT))
+    half = len(ACHIEVEMENT) // 2
+    count = random.randint(half - 3, half + 3)
     picked = random.sample(ACHIEVEMENT, count)
     return set(picked)
 
