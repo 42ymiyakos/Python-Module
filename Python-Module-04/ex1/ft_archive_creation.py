@@ -35,7 +35,7 @@ def main() -> None:
 
     try:
         name = input("Enter new file name (or empty): ")
-    except (EOFError, OSError) as e:
+    except (EOFError, OSError, UnicodeError) as e:
         print(f"Error reading input: {e}")
         return
 
